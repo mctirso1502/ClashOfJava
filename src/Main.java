@@ -1,16 +1,16 @@
 import java.util.Scanner;
+import util.LectorConsola;
 
 /**
  * CLASH OF JAVA
  * Autor: Mario Cabello
  * Módulo: Programación
- * Descripción: Version 1.0 del juego de estrategia Clash of Clans, adaptado a Java.
+ * Descripción: Version 1.1 con LectorConsola en los menús.
  */
 public class Main {
-    public static void main(String[] args) { // Eliminado el throws Exception innecesario
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        
-        // Constantes arregladas y renombradas para mayor claridad
+
         final int MAX_NIVEL = 10;
         final int COSTE_BASE_AYUNTAMIENTO = 60000;
         final int COSTE_BASE_CANION = 60000;
@@ -21,22 +21,17 @@ public class Main {
         final int PROBABILIDAD_BASE = 30;
         final int INCREMENTO_PROBABILIDAD = 5;
 
-        // Eliminado el array innecesario, variables de recursos inicializadas directamente
         int oro = 90000;
         int elixir = 90000;
-        
-        // Declaración de variables (una por línea)
         int ayuntamiento = 1;
         int canion = 1;
         int opcion = 0;
         int opcionMejora = 0;
         int probabilidadGanar;
         int tirada;
-        String entradaRecoleccion; // Sustituto de pulsador
+        String entradaRecoleccion;
         char continuar;
 
-        // Arrays utiles para almacenar los costes de mejora de cada nivel
-        // Los rellenamos con un bucle 'for' para cumplir el requisito de recorrerlos.
         int[] tablaCostesAyuntamiento = new int[MAX_NIVEL];
         int[] tablaCostesCanion = new int[MAX_NIVEL];
         for (int i = 0; i < MAX_NIVEL; i++) {
@@ -44,13 +39,12 @@ public class Main {
             tablaCostesCanion[i] = COSTE_BASE_CANION + (i * INCREMENTO_COSTE_NIVEL);
         }
 
-        // Pantalla de bienvenida
         System.out.println("\n¡BIENVENIDO A TU REINO!");
         System.out.println("Construye tu imperio, recolecta recursos y gana batallas.");
         System.out.println("Pulsa INTRO para jugar...");
-        sc.nextLine(); 
+        sc.nextLine();
 
-        do { 
+        do {
             System.out.println("\n--------MENU PRINCIPAL--------");
             System.out.println("1. Ver recursos");
             System.out.println("2. Ver niveles y próximos costes");
@@ -59,9 +53,8 @@ public class Main {
             System.out.println("5. Recolectar Elixir");
             System.out.println("6. Batalla");
             System.out.println("7. Salir");
-            System.out.print("Elige una opción: ");
 
-            opcion = Integer.parseInt(sc.nextLine()); // Usamos nextLine y parseInt para evitar problemas de buffer
+            opcion = LectorConsola.pedirEntero(sc, "Elige una opción: ", 1, 7);
 
             switch (opcion) {
                 case 1:
@@ -69,8 +62,8 @@ public class Main {
                     System.out.println("Oro: " + oro);
                     System.out.println("Elixir: " + elixir);
                     System.out.println("Pulsa INTRO para volver...");
-                    sc.nextLine(); // Pausa para leer
-                break;
+                    sc.nextLine();
+                    break;
 
                 case 2:
                     System.out.println("\n--- TUS EDIFICIOS ---");
@@ -78,14 +71,14 @@ public class Main {
                     if (ayuntamiento < MAX_NIVEL) {
                         System.out.println("  -> Coste próxima mejora: " + tablaCostesAyuntamiento[ayuntamiento] + " de Oro");
                     }
-                    
+
                     System.out.println("Cañón: Nivel " + canion);
                     if (canion < MAX_NIVEL) {
                         System.out.println("  -> Coste próxima mejora: " + tablaCostesCanion[canion] + " de Elixir");
                     }
                     System.out.println("Pulsa INTRO para volver...");
                     sc.nextLine();
-                break;
+                    break;
 
                 case 3:
                     do {
@@ -93,27 +86,23 @@ public class Main {
                         System.out.println("1. Mejorar Ayuntamiento");
                         System.out.println("2. Mejorar Cañón");
                         System.out.println("3. Volver al Menu Principal");
-                        System.out.print("Elige una opción: ");
-                        opcionMejora = Integer.parseInt(sc.nextLine()); // Usamos nextLine y parseInt para evitar problemas de buffer
+                        opcionMejora = LectorConsola.pedirEntero(sc, "Elige una opción: ", 1, 3);
 
                         switch (opcionMejora) {
                             case 1:
                                 if (ayuntamiento >= MAX_NIVEL) {
                                     System.out.println("¡Has llegado al nivel máximo!");
                                 } else {
-                                    // Obtenemos el coste consultando el array
                                     int costeActualAyu = tablaCostesAyuntamiento[ayuntamiento];
-                                    
-                                    if (costeActualAyu > oro){
+                                    if (costeActualAyu > oro) {
                                         System.out.println("Cuesta " + costeActualAyu + " de Oro y solo tienes " + oro + ".");
                                     } else {
                                         do {
                                             System.out.println("Coste de mejora: " + costeActualAyu + " de Oro.");
                                             System.out.println("Saldo actual: " + oro + " de Oro.");
                                             System.out.println("¿Seguro que quieres continuar? (S/N)");
-                                            // Con upperCase arreglamos que las minúsculas den error
                                             continuar = Character.toUpperCase(sc.next().charAt(0));
-                                            sc.nextLine(); 
+                                            sc.nextLine();
 
                                             if (continuar == 'S') {
                                                 oro -= costeActualAyu;
@@ -128,16 +117,14 @@ public class Main {
                                         } while (continuar != 'S' && continuar != 'N');
                                     }
                                 }
-                            break;
+                                break;
 
                             case 2:
                                 if (canion >= MAX_NIVEL) {
                                     System.out.println("¡Has llegado al nivel máximo!");
                                 } else {
-                                    // Calculamos el coste una sola vez y lo usamos para evaluar, mostrar y cobrar.
                                     int costeActualCanion = tablaCostesCanion[canion];
-                                    
-                                    if (costeActualCanion > elixir){
+                                    if (costeActualCanion > elixir) {
                                         System.out.println("Cuesta " + costeActualCanion + " de Elixir y solo tienes " + elixir + ".");
                                     } else {
                                         do {
@@ -148,7 +135,7 @@ public class Main {
                                             sc.nextLine();
 
                                             if (continuar == 'S') {
-                                                elixir -= costeActualCanion; // Ahora cobramos exactamente lo que anunciamos
+                                                elixir -= costeActualCanion;
                                                 canion++;
                                                 System.out.println("¡Cañón mejorado al nivel " + canion + "!");
                                                 System.out.println("Elixir restante: " + elixir);
@@ -160,20 +147,16 @@ public class Main {
                                         } while (continuar != 'S' && continuar != 'N');
                                     }
                                 }
-                            break;
+                                break;
 
                             case 3:
                                 System.out.println("Volviendo al Menú Principal...");
                                 break;
-
-                            default:
-                                System.out.println("Esa opción no es válida, pruebe otra.");
-                            break;
                         }
                     } while (opcionMejora != 3);
-                break;
+                    break;
 
-                case 4: 
+                case 4:
                     System.out.println("\n--- RECOLECCIÓN DE ORO ---");
                     System.out.println("Pulsa INTRO para recolectar Oro");
                     System.out.println("Escribe 1 para salir al Menu Principal");
@@ -181,8 +164,7 @@ public class Main {
                         entradaRecoleccion = sc.nextLine();
                         if (entradaRecoleccion.equals("1")) {
                             System.out.println("Saliendo al Menú Principal...");
-                        } else if (entradaRecoleccion.isEmpty()) { 
-                            // Actualizamos el saldo de oro y mostramos la información al usuario
+                        } else if (entradaRecoleccion.isEmpty()) {
                             oro += CANTIDAD_RECOLECCION;
                             System.out.println("+" + CANTIDAD_RECOLECCION + " de Oro");
                             System.out.println("Saldo actual: " + oro + " de Oro");
@@ -190,7 +172,7 @@ public class Main {
                             System.out.println("Comando no reconocido. Pulsa INTRO o 1.");
                         }
                     } while (!entradaRecoleccion.equals("1"));
-                break;
+                    break;
 
                 case 5:
                     System.out.println("\n--- RECOLECCIÓN DE ELIXIR ---");
@@ -208,15 +190,15 @@ public class Main {
                             System.out.println("Comando no reconocido. Pulsa INTRO o 1.");
                         }
                     } while (!entradaRecoleccion.equals("1"));
-                break;
+                    break;
 
                 case 6:
                     System.out.println("\n--------BATALLA--------");
                     if (elixir < COSTE_BATALLA) {
-                            System.out.println("Necesitas " + COSTE_BATALLA + " de Elixir para luchar.");
-                            System.out.println("Tienes " + elixir + " de Elixir.");
-                            System.out.println("Pulsa INTRO para volver al Menu Principal...");
-                            sc.nextLine();
+                        System.out.println("Necesitas " + COSTE_BATALLA + " de Elixir para luchar.");
+                        System.out.println("Tienes " + elixir + " de Elixir.");
+                        System.out.println("Pulsa INTRO para volver al Menu Principal...");
+                        sc.nextLine();
                     } else {
                         do {
                             System.out.println("Pagar " + COSTE_BATALLA + " de Elixir para luchar.");
@@ -227,16 +209,15 @@ public class Main {
 
                             if (continuar == 'S') {
                                 elixir -= COSTE_BATALLA;
-                                probabilidadGanar = PROBABILIDAD_BASE + (canion * INCREMENTO_PROBABILIDAD); 
-                                
+                                probabilidadGanar = PROBABILIDAD_BASE + (canion * INCREMENTO_PROBABILIDAD);
+
                                 System.out.println("\nNivel de cañón: " + canion + ". Probabilidad de victoria: " + probabilidadGanar + "%");
                                 System.out.println("Tirando dados... (Pulsa INTRO)");
                                 sc.nextLine();
-                                
-                                // (Random * 100) + 1 genera valores del 1 al 100 exactos
-                                tirada = (int)(Math.random() * 100) + 1;
+
+                                tirada = (int) (Math.random() * 100) + 1;
                                 System.out.println("Resultado de la tirada: " + tirada);
-                                
+
                                 if (tirada <= probabilidadGanar) {
                                     System.out.println("¡HAS GANADO!");
                                     System.out.println("Botín: +" + RECOMPENSA_BATALLA + " de Oro y Elixir");
@@ -245,7 +226,7 @@ public class Main {
                                 } else {
                                     System.out.println("Has perdido esta vez...");
                                 }
-                                
+
                                 System.out.println("Saldos -> Oro: " + oro + " | Elixir: " + elixir);
                                 System.out.println("Pulsa INTRO para volver al Menu Principal...");
                                 sc.nextLine();
@@ -255,22 +236,17 @@ public class Main {
                                 System.out.println("Esa opción no es válida, escribe S o N.");
                             }
                         } while (continuar != 'S' && continuar != 'N');
-                    }  
-                break;
+                    }
+                    break;
 
                 case 7:
-                    // Resumen de la partida al salir.
                     System.out.println("\n--- RESUMEN DE LA PARTIDA ---");
                     System.out.println("Ayuntamiento Nivel " + ayuntamiento);
                     System.out.println("Cañón Nivel " + canion);
                     System.out.println("Oro acumulado: " + oro);
                     System.out.println("Elixir acumulado: " + elixir);
                     System.out.println("¡Has salido del juego. Gracias por jugar!");
-                break;
-
-                default: 
-                    System.out.println("Esa opción no es válida, prueba otra...");
-                break;
+                    break;
             }
 
         } while (opcion != 7);
