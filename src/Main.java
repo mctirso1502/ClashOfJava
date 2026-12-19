@@ -5,13 +5,14 @@ import util.LectorConsola;
  * CLASH OF JAVA
  * Autor: Mario Cabello
  * Módulo: Programación
- * Descripción: Version 1.1 con LectorConsola en los menús.
+ * Descripción: Version 1.2 con clase Aldea encapsulada.
  */
 public class Main {
+    static final int MAX_NIVEL = 10;
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        final int MAX_NIVEL = 10;
         final int COSTE_BASE_AYUNTAMIENTO = 60000;
         final int COSTE_BASE_CANION = 60000;
         final int INCREMENTO_COSTE_NIVEL = 30000;
@@ -21,10 +22,8 @@ public class Main {
         final int PROBABILIDAD_BASE = 30;
         final int INCREMENTO_PROBABILIDAD = 5;
 
-        int oro = 90000;
-        int elixir = 90000;
-        int ayuntamiento = 1;
-        int canion = 1;
+        Aldea aldea = new Aldea(90000, 90000);
+
         int opcion = 0;
         int opcionMejora = 0;
         int probabilidadGanar;
@@ -59,22 +58,22 @@ public class Main {
             switch (opcion) {
                 case 1:
                     System.out.println("\n--- TUS RECURSOS ---");
-                    System.out.println("Oro: " + oro);
-                    System.out.println("Elixir: " + elixir);
+                    System.out.println("Oro: " + aldea.getOro());
+                    System.out.println("Elixir: " + aldea.getElixir());
                     System.out.println("Pulsa INTRO para volver...");
                     sc.nextLine();
                     break;
 
                 case 2:
                     System.out.println("\n--- TUS EDIFICIOS ---");
-                    System.out.println("Ayuntamiento: Nivel " + ayuntamiento);
-                    if (ayuntamiento < MAX_NIVEL) {
-                        System.out.println("  -> Coste próxima mejora: " + tablaCostesAyuntamiento[ayuntamiento] + " de Oro");
+                    System.out.println("Ayuntamiento: Nivel " + aldea.getAyuntamiento());
+                    if (aldea.getAyuntamiento() < MAX_NIVEL) {
+                        System.out.println("  -> Coste próxima mejora: " + tablaCostesAyuntamiento[aldea.getAyuntamiento()] + " de Oro");
                     }
 
-                    System.out.println("Cañón: Nivel " + canion);
-                    if (canion < MAX_NIVEL) {
-                        System.out.println("  -> Coste próxima mejora: " + tablaCostesCanion[canion] + " de Elixir");
+                    System.out.println("Cañón: Nivel " + aldea.getCanion());
+                    if (aldea.getCanion() < MAX_NIVEL) {
+                        System.out.println("  -> Coste próxima mejora: " + tablaCostesCanion[aldea.getCanion()] + " de Elixir");
                     }
                     System.out.println("Pulsa INTRO para volver...");
                     sc.nextLine();
@@ -90,25 +89,25 @@ public class Main {
 
                         switch (opcionMejora) {
                             case 1:
-                                if (ayuntamiento >= MAX_NIVEL) {
+                                if (aldea.getAyuntamiento() >= MAX_NIVEL) {
                                     System.out.println("¡Has llegado al nivel máximo!");
                                 } else {
-                                    int costeActualAyu = tablaCostesAyuntamiento[ayuntamiento];
-                                    if (costeActualAyu > oro) {
-                                        System.out.println("Cuesta " + costeActualAyu + " de Oro y solo tienes " + oro + ".");
+                                    int costeActualAyu = tablaCostesAyuntamiento[aldea.getAyuntamiento()];
+                                    if (costeActualAyu > aldea.getOro()) {
+                                        System.out.println("Cuesta " + costeActualAyu + " de Oro y solo tienes " + aldea.getOro() + ".");
                                     } else {
                                         do {
                                             System.out.println("Coste de mejora: " + costeActualAyu + " de Oro.");
-                                            System.out.println("Saldo actual: " + oro + " de Oro.");
+                                            System.out.println("Saldo actual: " + aldea.getOro() + " de Oro.");
                                             System.out.println("¿Seguro que quieres continuar? (S/N)");
                                             continuar = Character.toUpperCase(sc.next().charAt(0));
                                             sc.nextLine();
 
                                             if (continuar == 'S') {
-                                                oro -= costeActualAyu;
-                                                ayuntamiento++;
-                                                System.out.println("¡Ayuntamiento mejorado al nivel " + ayuntamiento + "!");
-                                                System.out.println("Oro restante: " + oro);
+                                                aldea.setOro(aldea.getOro() - costeActualAyu);
+                                                aldea.setAyuntamiento(aldea.getAyuntamiento() + 1);
+                                                System.out.println("¡Ayuntamiento mejorado al nivel " + aldea.getAyuntamiento() + "!");
+                                                System.out.println("Oro restante: " + aldea.getOro());
                                             } else if (continuar == 'N') {
                                                 System.out.println("Operación cancelada.");
                                             } else {
@@ -120,25 +119,25 @@ public class Main {
                                 break;
 
                             case 2:
-                                if (canion >= MAX_NIVEL) {
+                                if (aldea.getCanion() >= MAX_NIVEL) {
                                     System.out.println("¡Has llegado al nivel máximo!");
                                 } else {
-                                    int costeActualCanion = tablaCostesCanion[canion];
-                                    if (costeActualCanion > elixir) {
-                                        System.out.println("Cuesta " + costeActualCanion + " de Elixir y solo tienes " + elixir + ".");
+                                    int costeActualCanion = tablaCostesCanion[aldea.getCanion()];
+                                    if (costeActualCanion > aldea.getElixir()) {
+                                        System.out.println("Cuesta " + costeActualCanion + " de Elixir y solo tienes " + aldea.getElixir() + ".");
                                     } else {
                                         do {
                                             System.out.println("Coste de mejora: " + costeActualCanion + " de Elixir.");
-                                            System.out.println("Saldo actual: " + elixir + " de Elixir.");
+                                            System.out.println("Saldo actual: " + aldea.getElixir() + " de Elixir.");
                                             System.out.println("¿Seguro que quieres continuar? (S/N)");
                                             continuar = Character.toUpperCase(sc.next().charAt(0));
                                             sc.nextLine();
 
                                             if (continuar == 'S') {
-                                                elixir -= costeActualCanion;
-                                                canion++;
-                                                System.out.println("¡Cañón mejorado al nivel " + canion + "!");
-                                                System.out.println("Elixir restante: " + elixir);
+                                                aldea.setElixir(aldea.getElixir() - costeActualCanion);
+                                                aldea.setCanion(aldea.getCanion() + 1);
+                                                System.out.println("¡Cañón mejorado al nivel " + aldea.getCanion() + "!");
+                                                System.out.println("Elixir restante: " + aldea.getElixir());
                                             } else if (continuar == 'N') {
                                                 System.out.println("Operación cancelada.");
                                             } else {
@@ -165,9 +164,9 @@ public class Main {
                         if (entradaRecoleccion.equals("1")) {
                             System.out.println("Saliendo al Menú Principal...");
                         } else if (entradaRecoleccion.isEmpty()) {
-                            oro += CANTIDAD_RECOLECCION;
+                            aldea.setOro(aldea.getOro() + CANTIDAD_RECOLECCION);
                             System.out.println("+" + CANTIDAD_RECOLECCION + " de Oro");
-                            System.out.println("Saldo actual: " + oro + " de Oro");
+                            System.out.println("Saldo actual: " + aldea.getOro() + " de Oro");
                         } else {
                             System.out.println("Comando no reconocido. Pulsa INTRO o 1.");
                         }
@@ -183,9 +182,9 @@ public class Main {
                         if (entradaRecoleccion.equals("1")) {
                             System.out.println("Saliendo al Menú Principal...");
                         } else if (entradaRecoleccion.isEmpty()) {
-                            elixir += CANTIDAD_RECOLECCION;
+                            aldea.setElixir(aldea.getElixir() + CANTIDAD_RECOLECCION);
                             System.out.println("+" + CANTIDAD_RECOLECCION + " de Elixir");
-                            System.out.println("Saldo actual: " + elixir + " de Elixir");
+                            System.out.println("Saldo actual: " + aldea.getElixir() + " de Elixir");
                         } else {
                             System.out.println("Comando no reconocido. Pulsa INTRO o 1.");
                         }
@@ -194,24 +193,24 @@ public class Main {
 
                 case 6:
                     System.out.println("\n--------BATALLA--------");
-                    if (elixir < COSTE_BATALLA) {
+                    if (aldea.getElixir() < COSTE_BATALLA) {
                         System.out.println("Necesitas " + COSTE_BATALLA + " de Elixir para luchar.");
-                        System.out.println("Tienes " + elixir + " de Elixir.");
+                        System.out.println("Tienes " + aldea.getElixir() + " de Elixir.");
                         System.out.println("Pulsa INTRO para volver al Menu Principal...");
                         sc.nextLine();
                     } else {
                         do {
                             System.out.println("Pagar " + COSTE_BATALLA + " de Elixir para luchar.");
-                            System.out.println("Tienes " + elixir + " de Elixir.");
+                            System.out.println("Tienes " + aldea.getElixir() + " de Elixir.");
                             System.out.println("¿Quieres continuar? (S/N)");
                             continuar = Character.toUpperCase(sc.next().charAt(0));
                             sc.nextLine();
 
                             if (continuar == 'S') {
-                                elixir -= COSTE_BATALLA;
-                                probabilidadGanar = PROBABILIDAD_BASE + (canion * INCREMENTO_PROBABILIDAD);
+                                aldea.setElixir(aldea.getElixir() - COSTE_BATALLA);
+                                probabilidadGanar = PROBABILIDAD_BASE + (aldea.getCanion() * INCREMENTO_PROBABILIDAD);
 
-                                System.out.println("\nNivel de cañón: " + canion + ". Probabilidad de victoria: " + probabilidadGanar + "%");
+                                System.out.println("\nNivel de cañón: " + aldea.getCanion() + ". Probabilidad de victoria: " + probabilidadGanar + "%");
                                 System.out.println("Tirando dados... (Pulsa INTRO)");
                                 sc.nextLine();
 
@@ -221,13 +220,13 @@ public class Main {
                                 if (tirada <= probabilidadGanar) {
                                     System.out.println("¡HAS GANADO!");
                                     System.out.println("Botín: +" + RECOMPENSA_BATALLA + " de Oro y Elixir");
-                                    oro += RECOMPENSA_BATALLA;
-                                    elixir += RECOMPENSA_BATALLA;
+                                    aldea.setOro(aldea.getOro() + RECOMPENSA_BATALLA);
+                                    aldea.setElixir(aldea.getElixir() + RECOMPENSA_BATALLA);
                                 } else {
                                     System.out.println("Has perdido esta vez...");
                                 }
 
-                                System.out.println("Saldos -> Oro: " + oro + " | Elixir: " + elixir);
+                                System.out.println("Saldos -> Oro: " + aldea.getOro() + " | Elixir: " + aldea.getElixir());
                                 System.out.println("Pulsa INTRO para volver al Menu Principal...");
                                 sc.nextLine();
                             } else if (continuar == 'N') {
@@ -241,10 +240,10 @@ public class Main {
 
                 case 7:
                     System.out.println("\n--- RESUMEN DE LA PARTIDA ---");
-                    System.out.println("Ayuntamiento Nivel " + ayuntamiento);
-                    System.out.println("Cañón Nivel " + canion);
-                    System.out.println("Oro acumulado: " + oro);
-                    System.out.println("Elixir acumulado: " + elixir);
+                    System.out.println("Ayuntamiento Nivel " + aldea.getAyuntamiento());
+                    System.out.println("Cañón Nivel " + aldea.getCanion());
+                    System.out.println("Oro acumulado: " + aldea.getOro());
+                    System.out.println("Elixir acumulado: " + aldea.getElixir());
                     System.out.println("¡Has salido del juego. Gracias por jugar!");
                     break;
             }
